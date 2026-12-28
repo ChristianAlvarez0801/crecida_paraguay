@@ -1,0 +1,51 @@
+name: Actualizar nivel y publicar capa
+
+# Se ejecuta a mano desde la pestaña "Actions" -> "Actualizar nivel y publicar capa" -> "Run workflow".
+on:
+  workflow_dispatch:
+    inputs:
+      nivel:
+        description: "Nivel del río en el Puerto de Asunción, en metros (ej. 9.23)"
+        required: true
+      fuente:
+        description: "Fuente del dato (ANNP o DMH)"
+        required: true
+        default: "ANNP"
+      fecha:
+        description: "Fecha del dato AAAA-MM-DD (vacío = hoy)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Registrar nivel y generar capa
+        env:
+          NIVEL: ${{ inputs.nivel }}
+          FUENTE: ${{ inputs.fuente }}
+          FECHA: ${{ inputs.fecha }}
+          TZ: America/Asuncion
+        run: |
+          if [ -z "$FECHA" ]; then FECHA=$(date +%F); fi
+          python tools/update_nivel.py --nivel "$NIVEL" --fuente "$FUENTE" --fecha "$FECHA"
+          python tools/publicar.py
+      - name: Guardar cambios
+        env:
+          NIVEL: ${{ inputs.nivel }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git commit -m "Nivel $NIVEL m" || echo "Sin cambios"
+          git push
