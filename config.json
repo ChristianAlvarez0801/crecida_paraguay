@@ -1,0 +1,33 @@
+{
+  "estacion": {
+    "nombre": "Puerto de Asunción",
+    "rio": "Paraguay"
+  },
+  "mapa": {
+    "centro": [
+      -25.29,
+      -57.62
+    ],
+    "zoom": 12
+  },
+  "nivel": {
+    "min": 0,
+    "max": 14,
+    "paso_modelo": 0.25
+  },
+  "cero_escala_msnm": 54.1073,
+  "semilla": {
+    "lon": -57.6421,
+    "lat": -25.27497
+  },
+  "umbrales": [],
+  "referencias": [
+    {
+      "nombre": "Récord histórico DMH (29/05/1983)",
+      "nivel_m": 9.01,
+      "fuente": "DMH, citado por ABC Color el 21/12/2026"
+    }
+  ],
+  "aviso": "Simulación aproximada, no oficial. No sirve para decidir por sí sola una evacuación: confirmar con la DMH y la ANNP.",
+  "cero_escala_fuente": "Dato aportado por el usuario; falta confirmar la fuente (ANNP/DMH) y el datum vertical"
+}
